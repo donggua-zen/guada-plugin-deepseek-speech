@@ -1,0 +1,14 @@
+{
+  "id": "deepseek-speech",
+  "name": "DeepSeek 语音",
+  "version": "1.0.0",
+  "description": "DeepSeek 官方 /v1/tools/asr 与 /v1/tools/tts，支持复用 DeepSeek 供应商或手动填写 API Key。",
+  "author": "GuaDa",
+  "category": "user",
+  "main": "index.js",
+  "entries": {
+    "backend": "index.js"
+  },
+  "apiVersion": 5,
+  "permissions": ["net"]
+}
