@@ -10,5 +10,8 @@
     "backend": "index.js"
   },
   "apiVersion": 5,
-  "permissions": ["net"]
+  "permissions": [
+    "net"
+  ],
+  "icon": "assets/icon.svg"
 }
