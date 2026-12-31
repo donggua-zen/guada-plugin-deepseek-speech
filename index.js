@@ -8,6 +8,9 @@
  *
  * 不 import 宿主源码：生产环境只保证 CJS + Node 全局 fetch/FormData/Blob。
  * 错误通过 { code, httpStatus } 附加在 Error 上，由宿主鸭子类型映射。
+ *
+ * 入口为 PluginApi v6：apply(ctx) → ctx.speech.register(engine)，
+ * 入参与 v5 registerSpeechEngine 完全一致（SpeechEngine）。
  */
 
 const ASR_TIMEOUT_MS = 90_000;
@@ -430,15 +433,17 @@ class DeepSeekSpeechPlugin {
     this.manifest = {
       id: 'deepseek-speech',
       name: 'DeepSeek 语音',
-      version: '1.0.0',
+      version: '1.0.1',
       description:
         'DeepSeek 官方 /v1/tools/asr 与 /v1/tools/tts，支持供应商或手动 API Key。',
       category: 'user',
+      apiVersion: 6,
     };
   }
 
-  async onLoad(api) {
-    api.registerSpeechEngine(createDeepSeekSpeechEngine());
+  /** 装载期：注册语音引擎（禁用再启用不会重复 apply） */
+  async apply(ctx) {
+    ctx.speech.register(createDeepSeekSpeechEngine());
   }
 }
 

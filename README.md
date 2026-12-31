@@ -50,4 +50,4 @@ node --test test/engine.test.js
 
 ## 版本
 
-`manifest.json` 的 `apiVersion` 为 5，依赖宿主的 `registerSpeechEngine` 与 `configFields.showWhen` 语义。
+`manifest.json` 的 `apiVersion` 为 6，入口为 v6 `apply(ctx)` → `ctx.speech.register(engine)`（入参与 v5 `registerSpeechEngine` 一致），依赖宿主的 `configFields.showWhen` 语义。
